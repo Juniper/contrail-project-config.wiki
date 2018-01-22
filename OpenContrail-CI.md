@@ -4,7 +4,7 @@ When you create new change request on OpenContrail Gerrit (https://review.openco
 
 You can see the jobs status on the Zuul dashboard: http://zuulv3.opencontrail.org/ . Search for your change ID and click on the title to expand the list of the running jobs. Finished jobs will show their result on the list.
 
-After the jobs finish, you will get a "Verified" comment from Zuul. It will ba a "+1" if all the voting jobs succeeded or a "-1" if there was a failure. You need to get a "+1" vote to merge your change.
+After the jobs finish, you will get a "Verified" comment from Zuul. It will be a "+1" if all the voting jobs succeeded or a "-1" if there was a failure. You need to get a "+1" vote to merge your change.
 
 If your change got a "-1" vote, you need to inspect the logs to determine the failure. The link to the logs can be found in the "Build finished" comment or in a job table 
 
