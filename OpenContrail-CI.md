@@ -29,6 +29,7 @@ Runs Python and C++ unittests using SCons.
 
 ### Systests / sanity
 This job stands up a Contrail cluster connected to an OpenStack installation prepared by Kolla.
+It uses the microservice-based Docker deployment and is entirely CentOS 7 based.
 
 [Example success logs](http://logs.opencontrail.org/28/39028/2/check/contrail-systest-centos74-kolla-ocata/f02d546/ara/)
 
