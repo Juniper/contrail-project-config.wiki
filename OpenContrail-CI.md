@@ -2,11 +2,11 @@ This document is a guide to the OpenContrail CI infrastructure. It describes **o
 
 When you create new change request on OpenContrail Gerrit (https://review.opencontrail.org), Zuul will start executing jobs. The first sign of this is a "Starting jobs" comment from the "Zuul v3 CI" account.
 
-You can see the jobs status on the Zuul dashboard: http://zuulv3.opencontrail.org/ . Search for your change ID and click on the title to expand the list of the running jobs. Finished jobs will show their result on the list.
+The status of the **currently running** jobs can be seen on the Zuul dashboard: http://zuulv3.opencontrail.org/ . Search for your change ID and click on the title to expand the list of the running jobs. Finished jobs will show their result on the list. When all the jobs from a buildset finish, it disappears from the dashboard and the results can be found in the review comments.
 
-After the jobs finish, you will get a "Verified" comment from Zuul. It will be a "+1" if all the voting jobs succeeded or a "-1" if there was a failure. You need to get a "+1" vote to merge your change.
+After the jobs finish, you will get a "Verified" comment from Zuul. It will be a "+1" if all the voting jobs succeeded or a "-1" if there was a failure. Getting a "Verified +1" vote from Zuul is one of the requirements for merging your change.
 
-If your change got a "-1" vote, you need to inspect the logs to determine the failure. The link to the logs can be found in the "Build finished" comment or in a job table 
+If your change got a "-1" vote, you need to inspect the logs to determine the failure. The link to the logs can be found in the "Build finished" comment or in a job table on the review page.
 
 Log structure:
 * `ara/` directory - here you can find a HTML-formatted report of the job phases. Failed phases are marked with a red X mark.
@@ -19,20 +19,28 @@ If you believe that the job failure is not related to your change (e.g. there wa
 Job-to-project assignment is defined in Zuul configuration here:
 https://github.com/Juniper/contrail-project-config/blob/master/zuul.d/projects.yaml
 
-For 
-
-## Job types
+## Job types (selected)
 ### Unittests
+Runs Python and C++ unittests using SCons.
 
-Example logs: 
+[Example success logs](http://logs.opencontrail.org/36/38836/3/check/contrail-vnc-build-unittest-ubuntu-trusty/6d0aa04/)
+
+[Example failure logs](http://logs.opencontrail.org/03/39103/1/check/contrail-vnc-build-unittest-ubuntu-trusty/b5a9e8c/)
 
 ### Systests / sanity
-This job 
-Example logs: 
+This job stands up a Contrail cluster connected to an OpenStack installation prepared by Kolla.
+
+[Example success logs](http://logs.opencontrail.org/28/39028/2/check/contrail-systest-centos74-kolla-ocata/f02d546/ara/)
+
+[Example failure logs](http://logs.opencontrail.org/67/38967/1/check/contrail-systest-centos74-kolla-ocata/5183a60/)
 
 ### WebUI unittests
 
-Example logs: 
+Run unittests for the `contrail-web*` projects.
+
+[Example success logs](http://logs.opencontrail.org/09/38609/4/check/contrail-vnc-unittest-webui/1e7d733/) 
+
+[Example failure logs](http://logs.opencontrail.org/60/38860/3/check/contrail-vnc-unittest-webui/4713975/ara/)
 
 ## CI pipelines
 ### Check pipeline
@@ -43,4 +51,5 @@ This pipeline fires when the review got all the required votes, this means:
 * `Code-Review +2` (and no `Code-Review -2`)
 * `Approved +1`
 * `Verified +1`
+
 When the change successfully passes this pipeline, it is automatically merged by Zuul.
