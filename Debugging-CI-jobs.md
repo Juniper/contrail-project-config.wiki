@@ -1,3 +1,5 @@
+Below you can find some notes about Zuul that are not included in the official documentation.
+
 ## Job statuses
 The only job status that gives a "Verified +1" vote from Zuul is the **SUCCESS** status. All other results are considered failure.
 
