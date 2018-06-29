@@ -1,4 +1,4 @@
-This document is a guide to the OpenContrail CI infrastructure. It describes **only the mainline** CI system, driven by Zuul version 3. Older branches are serviced by Zuul 2.5 as the job manager and Jenkins as the build executor.
+This document is a guide to the OpenContrail CI infrastructure. It describes the CI system for branches R5.0 upwards (R5.0, R5.1, master etc.), driven by Zuul version 3. Older branches are serviced by Zuul 2.5 as the job manager and Jenkins as the build executor.
 
 When you create new change request on OpenContrail Gerrit (https://review.opencontrail.org), Zuul will start executing jobs. The first sign of this is a "Starting jobs" comment from the "Zuul v3 CI" account.
 
